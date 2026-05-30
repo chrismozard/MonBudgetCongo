@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>MonBudget Congo — Trouvez ce que votre budget permet 🇨🇬</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Outfit:wght@300;400;500;600;700&family=Bebas+Neue&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --ink:#0D1B14;--forest:#1A3828;--moss:#2C5941;--leaf:#4A8C67;--lime:#6FCF8F;
+  --gold:#D4A843;--gold-lt:#F0C96A;--amber:#E8A020;
+  --cream:#FAF5EA;--sand:#EDE5D0;--white:#FDFCF9;
+  --mtn:#FFCB05;--airtel:#E60000;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Outfit',sans-serif;background:var(--white);color:var(--ink);overflow-x:hidden;}
+::-webkit-scrollbar{width:5px;}
+::-webkit-scrollbar-track{background:var(--cream);}
+::-webkit-scrollbar-thumb{background:var(--gold);border-radius:3px;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:500;display:flex;align-items:center;justify-content:space-between;padding:16px 48px;background:rgba(13,27,20,0.95);backdrop-filter:blur(20px);border-bottom:1px solid rgba(212,168,67,0.2);}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;}
+.logo-icon{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,var(--gold),var(--gold-lt));display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue';font-size:17px;color:var(--ink);}
+.logo-text{font-family:'Syne';font-size:18px;font-weight:800;color:var(--cream);}
+.logo-text span{color:var(--gold-lt);}
+.nav-links{display:flex;align-items:center;gap:28px;}
+.nav-links a{color:rgba(250,245,234,0.6);text-decoration:none;font-size:14px;font-weight:500;transition:color .2s;}
+.nav-links a:hover{color:var(--gold-lt);}
+.nav-cta{background:linear-gradient(135deg,var(--gold),var(--gold-lt));color:var(--ink);border:none;border-radius:8px;padding:10px 20px;font-family:'Outfit';font-size:13px;font-weight:700;cursor:pointer;transition:all .2s;}
+.nav-cta:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(212,168,67,.35);}
+@media(max-width:800px){.nav-links{display:none;}nav{padding:14px 20px;}}
+
+/* HERO */
+#hero{min-height:100vh;background:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:120px 24px 80px;position:relative;overflow:hidden;}
+.hero-art{position:absolute;inset:0;pointer-events:none;overflow:hidden;}
+.arc{position:absolute;border-radius:50%;border:1px solid rgba(212,168,67,.1);}
+.arc:nth-child(1){width:700px;height:700px;top:-250px;right:-150px;}
+.arc:nth-child(2){width:450px;height:450px;top:-80px;right:30px;border-color:rgba(212,168,67,.18);animation:spin 40s linear infinite;}
+.arc:nth-child(3){width:900px;height:900px;bottom:-400px;left:-300px;border-color:rgba(74,140,103,.1);}
+.blob{position:absolute;border-radius:50%;filter:blur(80px);}
+.blob-1{width:500px;height:500px;top:-100px;right:-50px;background:radial-gradient(circle,rgba(212,168,67,.08),transparent 70%);}
+.blob-2{width:400px;height:400px;bottom:0;left:0;background:radial-gradient(circle,rgba(74,140,103,.1),transparent 70%);}
+@keyframes spin{to{transform:rotate(360deg);}}
+
+.hero-badge{display:flex;align-items:center;gap:8px;background:rgba(212,168,67,.12);border:1px solid rgba(212,168,67,.3);border-radius:40px;padding:8px 20px;margin-bottom:28px;animation:fadeUp .6s ease both;}
+.hero-badge span{font-size:18px;}
+.hero-badge p{color:var(--gold-lt);font-size:12px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;}
+
+.hero-h1{font-family:'Syne';font-weight:800;font-size:clamp(38px,7vw,86px);color:var(--cream);text-align:center;line-height:1.04;max-width:860px;animation:fadeUp .7s ease .1s both;}
+.hero-h1 em{color:var(--gold);font-style:italic;display:block;}
+.hero-p{margin-top:18px;color:rgba(250,245,234,.55);font-size:17px;text-align:center;max-width:500px;line-height:1.65;font-weight:300;animation:fadeUp .7s ease .2s both;}
+
+/* SEARCH ENGINE */
+.search-engine{margin-top:48px;width:100%;max-width:800px;background:rgba(255,255,255,.04);border:1px solid rgba(212,168,67,.25);border-radius:24px;padding:36px;backdrop-filter:blur(12px);animation:fadeUp .7s ease .3s both;}
+.field-label{display:block;color:var(--gold-lt);font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;margin-bottom:12px;}
+.budget-wrap{position:relative;margin-bottom:14px;}
+.budget-prefix{position:absolute;left:18px;top:50%;transform:translateY(-50%);font-family:'Bebas Neue';font-size:22px;color:var(--gold);letter-spacing:1px;pointer-events:none;}
+#budgetInput{width:100%;padding:20px 20px 20px 90px;background:rgba(255,255,255,.07);border:1px solid rgba(212,168,67,.25);border-radius:14px;color:var(--cream);font-family:'Syne';font-size:30px;font-weight:700;outline:none;transition:all .2s;appearance:none;}
+#budgetInput:focus{border-color:var(--gold);background:rgba(255,255,255,.11);}
+#budgetInput::placeholder{color:rgba(250,245,234,.2);font-size:22px;}
+.quick-amounts{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px;}
+.qbtn{padding:6px 16px;border-radius:40px;border:1px solid rgba(212,168,67,.25);background:transparent;color:rgba(250,245,234,.6);font-family:'Outfit';font-size:12px;font-weight:500;cursor:pointer;transition:all .2s;}
+.qbtn:hover,.qbtn.active{background:rgba(212,168,67,.2);color:var(--gold-lt);border-color:var(--gold);}
+.text-row{display:flex;gap:12px;margin-bottom:20px;}
+#textSearch{flex:1;padding:14px 18px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:12px;color:var(--cream);font-family:'Outfit';font-size:15px;outline:none;transition:border-color .2s;}
+#textSearch:focus{border-color:rgba(212,168,67,.4);}
+#textSearch::placeholder{color:rgba(250,245,234,.3);}
+.cat-pills{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px;}
+.cat-pill{display:flex;align-items:center;gap:6px;padding:9px 16px;border-radius:40px;border:1px solid rgba(255,255,255,.1);background:transparent;color:rgba(250,245,234,.55);font-family:'Outfit';font-size:13px;cursor:pointer;transition:all .2s;}
+.cat-pill:hover{border-color:var(--gold);color:var(--gold-lt);}
+.cat-pill.active{background:linear-gradient(135deg,var(--moss),var(--forest));border-color:var(--leaf);color:var(--cream);}
+.btn-search-main{width:100%;padding:18px;border:none;border-radius:14px;background:linear-gradient(135deg,var(--gold),var(--gold-lt));color:var(--ink);font-family:'Syne';font-size:16px;font-weight:700;cursor:pointer;letter-spacing:.3px;display:flex;align-items:center;justify-content:center;gap:10px;transition:all .3s;}
+.btn-search-main:hover{transform:translateY(-2px);box-shadow:0 14px 40px rgba(212,168,67,.4);}
+
+.hero-stats{margin-top:48px;display:flex;gap:48px;flex-wrap:wrap;justify-content:center;animation:fadeUp .7s ease .5s both;}
+.stat{text-align:center;}
+.stat-n{font-family:'Bebas Neue';font-size:38px;letter-spacing:2px;color:var(--gold);}
+.stat-l{color:rgba(250,245,234,.35);font-size:11px;letter-spacing:1.5px;text-transform:uppercase;margin-top:2px;}
+
+/* RESULTS */
+#resultsSection{padding:80px 48px;background:var(--white);}
+@media(max-width:800px){#resultsSection{padding:60px 20px;}}
+.results-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:32px;flex-wrap:wrap;gap:16px;}
+.results-title{font-family:'Syne';font-size:clamp(22px,3vw,32px);font-weight:800;color:var(--forest);}
+.section-eyebrow{display:inline-block;background:var(--forest);color:var(--gold-lt);padding:5px 14px;border-radius:4px;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:14px;}
+.section-h2{font-family:'Syne';font-size:clamp(28px,4vw,46px);font-weight:800;color:var(--forest);line-height:1.15;margin-bottom:12px;}
+.results-count{background:var(--forest);color:var(--gold-lt);padding:6px 16px;border-radius:30px;font-size:13px;font-weight:600;}
+.filters-bar{display:flex;gap:10px;margin-bottom:28px;flex-wrap:wrap;align-items:center;}
+.fchip{padding:8px 18px;border-radius:40px;border:1px solid var(--sand);background:transparent;color:#6A5F4A;font-family:'Outfit';font-size:13px;font-weight:500;cursor:pointer;transition:all .2s;}
+.fchip:hover{border-color:var(--forest);color:var(--forest);}
+.fchip.active{background:var(--forest);color:var(--cream);border-color:var(--forest);}
+.sort-sel{margin-left:auto;padding:9px 18px;border:1px solid var(--sand);border-radius:40px;background:white;color:#6A5F4A;font-family:'Outfit';font-size:13px;cursor:pointer;outline:none;}
+.empty-state{text-align:center;padding:80px 20px;}
+.empty-emoji{font-size:64px;margin-bottom:20px;display:block;}
+.empty-state h3{font-family:'Syne';font-size:24px;color:var(--forest);margin-bottom:8px;}
+.empty-state p{color:#8A7E6D;font-size:15px;}
+
+/* CARDS */
+.cards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:24px;}
+.pme-card{background:white;border-radius:20px;border:1px solid rgba(0,0,0,.06);overflow:hidden;transition:transform .35s cubic-bezier(.34,1.56,.64,1),box-shadow .35s ease;cursor:default;}
+.pme-card:hover{transform:translateY(-8px);box-shadow:0 24px 60px rgba(26,56,40,.13);}
+.pme-card.premium-card{border-top:3px solid var(--gold);}
+.card-top{padding:20px 20px 0;display:flex;align-items:flex-start;justify-content:space-between;gap:10px;}
+.card-icon-wrap{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0;}
+.card-badges{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end;}
+.badge{padding:4px 12px;border-radius:20px;font-size:10px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;}
+.badge-premium{background:linear-gradient(135deg,var(--gold),var(--gold-lt));color:var(--ink);}
+.badge-cat{color:white;}
+.card-body{padding:16px 20px 20px;}
+.card-name{font-family:'Syne';font-size:19px;font-weight:800;color:var(--forest);line-height:1.2;margin-bottom:4px;}
+.card-service{color:#7A6E5E;font-size:13px;margin-bottom:8px;}
+.card-meta-row{display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap;}
+.rating-pill{display:flex;align-items:center;gap:4px;background:#FFF8EC;border-radius:20px;padding:4px 12px;}
+.rating-pill svg{width:12px;height:12px;fill:var(--gold);}
+.rating-pill span{font-size:13px;font-weight:700;color:var(--ink);}
+.location-txt{display:flex;align-items:center;gap:4px;color:#9A8E7D;font-size:12px;}
+.location-txt svg{width:12px;height:12px;flex-shrink:0;}
+.card-offers{display:flex;flex-direction:column;gap:8px;margin-bottom:16px;}
+.offer-row{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-radius:10px;background:var(--cream);border:1px solid rgba(212,168,67,.15);}
+.offer-row.budget-match{background:rgba(111,207,143,.1);border-color:rgba(74,140,103,.25);}
+.offer-name{font-size:13px;font-weight:500;color:var(--ink);}
+.offer-price{font-family:'Bebas Neue';font-size:16px;color:var(--forest);letter-spacing:1px;white-space:nowrap;}
+.offer-match-icon{font-size:11px;background:var(--leaf);color:white;padding:2px 7px;border-radius:4px;margin-left:6px;font-weight:700;}
+.map-link{display:inline-flex;align-items:center;gap:5px;color:var(--leaf);font-size:12px;font-weight:600;text-decoration:none;margin-bottom:14px;transition:color .2s;}
+.map-link:hover{color:var(--moss);}
+.map-link svg{width:13px;height:13px;}
+.pay-btns{display:flex;gap:8px;margin-bottom:14px;}
+.btn-pay{flex:1;padding:11px 10px;border:none;border-radius:10px;font-family:'Outfit';font-size:13px;font-weight:700;cursor:pointer;transition:all .2s;display:flex;align-items:center;justify-content:center;gap:6px;}
+.btn-mtn{background:var(--mtn);color:var(--ink);}
+.btn-mtn:hover{background:#F5C200;transform:translateY(-1px);}
+.btn-airtel{background:var(--airtel);color:white;}
+.btn-airtel:hover{background:#CC0000;transform:translateY(-1px);}
+.comments-section{border-top:1px solid var(--sand);padding-top:14px;}
+.comments-list{display:flex;flex-direction:column;gap:6px;margin-bottom:10px;max-height:90px;overflow-y:auto;}
+.comment-item{background:var(--cream);border-radius:8px;padding:7px 12px;font-size:12px;color:#6A5F4A;display:flex;gap:6px;align-items:flex-start;}
+.comment-item svg{width:12px;height:12px;flex-shrink:0;margin-top:1px;color:var(--leaf);}
+.comment-input-row{display:flex;gap:8px;}
+.comment-input{flex:1;padding:9px 14px;border-radius:10px;border:1px solid var(--sand);background:var(--cream);font-family:'Outfit';font-size:13px;color:var(--ink);outline:none;transition:border-color .2s;}
+.comment-input:focus{border-color:var(--leaf);}
+.btn-comment{padding:9px 16px;border:none;border-radius:10px;background:var(--forest);color:var(--gold-lt);font-family:'Outfit';font-size:13px;font-weight:600;cursor:pointer;transition:all .2s;white-space:nowrap;}
+.btn-comment:hover{background:var(--moss);}
+
+/* HOW IT WORKS */
+#how{padding:100px 48px;background:linear-gradient(180deg,var(--cream) 0%,var(--white) 100%);}
+@media(max-width:800px){#how{padding:70px 20px;}}
+.how-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;margin-top:60px;}
+@media(max-width:900px){.how-grid{grid-template-columns:1fr;gap:50px;}}
+.steps{display:flex;flex-direction:column;gap:28px;}
+.step{display:flex;gap:18px;align-items:flex-start;}
+.step-num{width:46px;height:46px;flex-shrink:0;background:var(--ink);color:var(--gold);border-radius:12px;display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue';font-size:24px;}
+.step h3{font-family:'Syne';font-size:18px;font-weight:700;color:var(--forest);margin-bottom:5px;}
+.step p{color:#7A6E5E;font-size:14px;line-height:1.6;}
+.phone-mockup{max-width:300px;margin:0 auto;}
+.phone-frame{background:var(--ink);border-radius:42px;padding:16px;box-shadow:0 40px 100px rgba(13,27,20,.3),inset 0 0 0 2px rgba(212,168,67,.25);animation:float 5s ease-in-out infinite;}
+@keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-12px);}}
+.phone-screen{background:var(--cream);border-radius:28px;overflow:hidden;padding:18px;}
+.ph-notch{width:90px;height:7px;background:var(--ink);border-radius:4px;margin:0 auto 18px;}
+.ph-header{background:var(--ink);border-radius:14px;padding:14px;margin-bottom:14px;}
+.ph-header-label{color:var(--gold-lt);font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:6px;}
+.ph-budget{font-family:'Bebas Neue';font-size:42px;color:white;letter-spacing:2px;}
+.ph-card{background:white;border-radius:12px;padding:11px 12px;border:1px solid var(--sand);margin-bottom:9px;display:flex;gap:10px;align-items:center;box-shadow:0 2px 8px rgba(0,0,0,.05);}
+.ph-icon{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0;}
+.ph-info h4{font-size:12px;font-weight:700;color:var(--forest);}
+.ph-info p{font-size:10px;color:#9A8E7D;}
+.ph-price{margin-left:auto;font-family:'Bebas Neue';font-size:15px;color:var(--forest);white-space:nowrap;}
+.ph-ok{display:inline-block;background:rgba(111,207,143,.2);color:var(--moss);padding:2px 7px;border-radius:4px;font-size:9px;font-weight:700;letter-spacing:.5px;margin-top:2px;}
+
+/* CATEGORIES */
+#categories{padding:80px 48px;background:var(--ink);}
+@media(max-width:800px){#categories{padding:60px 20px;}}
+.cat-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:48px;}
+@media(max-width:900px){.cat-grid{grid-template-columns:repeat(3,1fr);}}
+@media(max-width:600px){.cat-grid{grid-template-columns:repeat(2,1fr);}}
+.cat-tile{border-radius:20px;padding:26px 18px;text-align:center;cursor:pointer;background:rgba(255,255,255,.04);border:1px solid rgba(212,168,67,.12);transition:all .3s;}
+.cat-tile:hover{background:rgba(212,168,67,.1);border-color:rgba(212,168,67,.4);transform:translateY(-4px);}
+.cat-emoji{font-size:38px;margin-bottom:12px;display:block;}
+.cat-title{font-family:'Syne';font-size:14px;font-weight:700;color:var(--cream);margin-bottom:3px;}
+.cat-nb{font-size:11px;color:var(--gold-lt);}
+
+/* TESTIMONIALS */
+#temoignages{padding:100px 48px;background:var(--cream);}
+@media(max-width:800px){#temoignages{padding:70px 20px;}}
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:48px;}
+@media(max-width:900px){.testi-grid{grid-template-columns:1fr;}}
+.testi-card{background:white;border-radius:20px;padding:28px;border:1px solid rgba(0,0,0,.06);box-shadow:0 2px 20px rgba(0,0,0,.04);}
+.testi-quote{font-size:42px;color:var(--gold);font-family:'Syne';line-height:1;margin-bottom:14px;}
+.testi-txt{font-size:14px;color:#6A5F4A;line-height:1.75;margin-bottom:20px;}
+.testi-author{display:flex;align-items:center;gap:12px;}
+.testi-av{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--forest),var(--moss));display:flex;align-items:center;justify-content:center;font-family:'Syne';font-size:17px;font-weight:800;color:var(--gold-lt);flex-shrink:0;}
+.testi-name{font-weight:700;font-size:14px;color:var(--forest);}
+.testi-loc{font-size:12px;color:#9A8E7D;}
+
+/* INSCRIPTION */
+#inscription{padding:100px 48px;text-align:center;background:linear-gradient(135deg,var(--ink) 0%,var(--forest) 100%);position:relative;overflow:hidden;}
+@media(max-width:800px){#inscription{padding:70px 20px;}}
+.cta-blobs{position:absolute;inset:0;pointer-events:none;}
+.cta-blob{position:absolute;border-radius:50%;filter:blur(80px);}
+.cta-blob-1{width:600px;height:600px;top:-200px;right:-100px;background:rgba(212,168,67,.07);}
+.cta-blob-2{width:400px;height:400px;bottom:-100px;left:-50px;background:rgba(74,140,103,.08);}
+.cta-h2{font-family:'Syne';font-size:clamp(30px,5vw,58px);font-weight:800;color:var(--cream);margin-bottom:14px;line-height:1.1;}
+.cta-h2 em{color:var(--gold);font-style:italic;}
+.cta-p{color:rgba(250,245,234,.55);font-size:17px;max-width:500px;margin:0 auto 44px;line-height:1.6;}
+.plans{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-bottom:48px;}
+.plan{background:rgba(255,255,255,.05);border:1px solid rgba(212,168,67,.2);border-radius:20px;padding:30px 26px;min-width:220px;text-align:left;transition:all .3s;position:relative;}
+.plan.best{background:rgba(212,168,67,.12);border-color:var(--gold);}
+.plan-star{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,var(--gold),var(--gold-lt));color:var(--ink);font-size:11px;font-weight:700;padding:4px 18px;border-radius:20px;letter-spacing:1px;text-transform:uppercase;white-space:nowrap;}
+.plan-tier{color:var(--gold-lt);font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;margin-bottom:8px;}
+.plan-price{font-family:'Bebas Neue';font-size:44px;color:var(--cream);letter-spacing:2px;}
+.plan-unit{color:rgba(250,245,234,.4);font-size:12px;}
+.plan-feats{margin-top:18px;display:flex;flex-direction:column;gap:8px;}
+.plan-feat{display:flex;align-items:center;gap:8px;color:rgba(250,245,234,.7);font-size:13px;}
+.plan-feat svg{width:14px;height:14px;color:#6FCF8F;flex-shrink:0;}
+.btn-cta{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg,var(--gold),var(--gold-lt));color:var(--ink);border:none;border-radius:12px;padding:18px 44px;font-family:'Syne';font-size:16px;font-weight:700;cursor:pointer;transition:all .3s;}
+.btn-cta:hover{transform:translateY(-3px);box-shadow:0 16px 44px rgba(212,168,67,.4);}
+
+/* FOOTER */
+footer{background:var(--ink);padding:60px 48px 28px;}
+@media(max-width:800px){footer{padding:40px 20px 20px;}}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;padding-bottom:40px;border-bottom:1px solid rgba(212,168,67,.12);}
+@media(max-width:900px){.footer-grid{grid-template-columns:1fr 1fr;}}
+.footer-about p{color:rgba(250,245,234,.35);font-size:13px;line-height:1.75;margin-top:14px;max-width:260px;}
+.footer-col h4{color:var(--gold-lt);font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;margin-bottom:14px;}
+.footer-col a{display:block;color:rgba(250,245,234,.45);text-decoration:none;font-size:13px;margin-bottom:7px;transition:color .2s;}
+.footer-col a:hover{color:var(--cream);}
+.footer-bottom{display:flex;align-items:center;justify-content:space-between;padding-top:22px;flex-wrap:wrap;gap:12px;}
+.footer-copy{color:rgba(250,245,234,.25);font-size:12px;}
+.socials{display:flex;gap:10px;}
+.soc{width:34px;height:34px;border-radius:8px;background:rgba(212,168,67,.1);border:1px solid rgba(212,168,67,.18);display:flex;align-items:center;justify-content:center;color:var(--gold-lt);font-size:13px;font-weight:700;cursor:pointer;transition:all .2s;text-decoration:none;}
+.soc:hover{background:rgba(212,168,67,.25);}
+
+/* PAYMENT MODAL */
+.modal-overlay{position:fixed;inset:0;z-index:800;background:rgba(0,0,0,.65);backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;padding:24px;}
+.modal-overlay.open{display:flex;}
+.modal{background:white;border-radius:24px;max-width:480px;width:100%;box-shadow:0 40px 100px rgba(0,0,0,.25);animation:popIn .35s cubic-bezier(.34,1.56,.64,1);overflow:hidden;}
+.modal-head{background:var(--ink);padding:28px 28px 22px;position:relative;}
+.modal-head h3{font-family:'Syne';font-size:22px;font-weight:800;color:var(--cream);}
+.modal-head p{color:rgba(250,245,234,.5);font-size:14px;margin-top:6px;}
+.modal-close{position:absolute;top:20px;right:20px;width:34px;height:34px;background:rgba(255,255,255,.08);border:none;border-radius:50%;cursor:pointer;font-size:18px;color:var(--cream);display:flex;align-items:center;justify-content:center;transition:background .2s;}
+.modal-close:hover{background:rgba(255,255,255,.18);}
+.modal-body{padding:28px;}
+.modal-amount-row{background:var(--cream);border-radius:14px;padding:18px;margin-bottom:20px;text-align:center;}
+.modal-amount-label{font-size:12px;color:#9A8E7D;font-weight:600;letter-spacing:1px;text-transform:uppercase;}
+.modal-amount-val{font-family:'Bebas Neue';font-size:46px;color:var(--forest);letter-spacing:2px;}
+.modal-commission{font-size:12px;color:#B0A08D;margin-top:4px;}
+.modal-pay-btns{display:flex;flex-direction:column;gap:12px;}
+.modal-btn-mtn{width:100%;padding:16px;border:none;border-radius:12px;background:var(--mtn);color:var(--ink);font-family:'Syne';font-size:15px;font-weight:700;cursor:pointer;transition:all .2s;display:flex;align-items:center;justify-content:center;gap:10px;}
+.modal-btn-mtn:hover{background:#F5C200;transform:translateY(-1px);}
+.modal-btn-airtel{width:100%;padding:16px;border:none;border-radius:12px;background:var(--airtel);color:white;font-family:'Syne';font-size:15px;font-weight:700;cursor:pointer;transition:all .2s;display:flex;align-items:center;justify-content:center;gap:10px;}
+.modal-btn-airtel:hover{background:#CC0000;transform:translateY(-1px);}
+.modal-disclaimer{margin-top:14px;font-size:11px;color:#B0A08D;text-align:center;line-height:1.5;}
+
+/* TOAST */
+.toast{position:fixed;bottom:30px;left:50%;transform:translateX(-50%) translateY(90px);background:var(--forest);color:var(--cream);padding:14px 24px;border-radius:12px;border:1px solid rgba(212,168,67,.3);font-size:14px;font-weight:500;z-index:2000;display:flex;align-items:center;gap:10px;transition:transform .4s cubic-bezier(.34,1.56,.64,1);white-space:nowrap;pointer-events:none;}
+.toast.show{transform:translateX(-50%) translateY(0);}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px);}to{opacity:1;transform:translateY(0);}}
+@keyframes popIn{from{opacity:0;transform:scale(.88);}to{opacity:1;transform:scale(1);}}
+</style>
+</head>
+<body>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <svg viewBox="0 0 24 24" fill="none" stroke="#6FCF8F" stroke-width="2.5" width="16" height="16"><polyline points="20 6 9 17 4 12"/></svg>
+  <span id="toastMsg"></span>
+</div>
+
+<!-- PAYMENT MODAL -->
+<div class="modal-overlay" id="payModal">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 id="modalEntName">Paiement</h3>
+      <p id="modalService">Service sélectionné</p>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-amount-row">
+        <div class="modal-amount-label">Montant total</div>
+        <div class="modal-amount-val" id="modalAmount">—</div>
+        <div class="modal-commission" id="modalCommission"></div>
+      </div>
+      <div class="modal-pay-btns">
+        <button class="modal-btn-mtn" id="modalMTN">📲 Payer via MTN Mobile Money</button>
+        <button class="modal-btn-airtel" id="modalAirtel">📲 Payer via Airtel Money</button>
+      </div>
+      <p class="modal-disclaimer">💡 Paiement sécurisé simulé — la commission de 10% est reversée automatiquement à la plateforme.</p>
+    </div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a class="logo" href="#">
+    <div class="logo-icon">MB</div>
+    <span class="logo-text">Mon<span>Budget</span>Congo</span>
+  </a>
+  <div class="nav-links">
+    <a href="#resultsSection">Explorer</a>
+    <a href="#categories">Catégories</a>
+    <a href="#how">Comment ça marche</a>
+    <a href="#temoignages">Avis</a>
+    <a href="#inscription">Inscrire ma PME</a>
+  </div>
+  <button class="nav-cta" onclick="document.getElementById('inscription').scrollIntoView({behavior:'smooth'})">🏢 Référencer ma PME</button>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-art">
+    <div class="arc"></div><div class="arc"></div><div class="arc"></div>
+    <div class="blob blob-1"></div><div class="blob blob-2"></div>
+  </div>
+  <div class="hero-badge"><span>🇨🇬</span><p>Plateforme N°1 des PME au Congo</p><span>🇨🇬</span></div>
+  <h1 class="hero-h1">Tu as un budget.<em>On trouve l'offre.</em></h1>
+  <p class="hero-p">Entre ton budget en FCFA, choisis ta catégorie et découvre instantanément ce que tu peux faire — hôtel, restaurant, piscine, shopping et plus.</p>
+
+  <div class="search-engine">
+    <label class="field-label">💰 Ton budget en FCFA</label>
+    <div class="budget-wrap">
+      <div class="budget-prefix">FCFA</div>
+      <input type="number" id="budgetInput" placeholder="ex: 5000" min="0"/>
+    </div>
+    <div class="quick-amounts">
+      <button class="qbtn" onclick="setQuick(2500,this)">2 500</button>
+      <button class="qbtn" onclick="setQuick(5000,this)">5 000</button>
+      <button class="qbtn" onclick="setQuick(10000,this)">10 000</button>
+      <button class="qbtn" onclick="setQuick(25000,this)">25 000</button>
+      <button class="qbtn" onclick="setQuick(50000,this)">50 000</button>
+      <button class="qbtn" onclick="setQuick(100000,this)">100 000</button>
+    </div>
+
+    <label class="field-label">🔍 Recherche par nom / service</label>
+    <div class="text-row">
+      <input type="text" id="textSearch" placeholder="ex: piscine, coiffure, pizza..."/>
+    </div>
+
+    <label class="field-label">📂 Catégorie</label>
+    <div class="cat-pills" id="catPills">
+      <button class="cat-pill active" data-cat="all">🌍 Tout</button>
+      <button class="cat-pill" data-cat="Hôtel">🏨 Hôtel</button>
+      <button class="cat-pill" data-cat="Restaurant">🍽️ Restaurant</button>
+      <button class="cat-pill" data-cat="Loisir">🏊 Loisir</button>
+      <button class="cat-pill" data-cat="Boutique">🛍️ Boutique</button>
+      <button class="cat-pill" data-cat="Beauté">💇 Beauté</button>
+      <button class="cat-pill" data-cat="Santé">🏥 Santé</button>
+      <button class="cat-pill" data-cat="Informatique">💻 Informatique</button>
+      <button class="cat-pill" data-cat="Alimentation">🥘 Alimentation</button>
+    </div>
+
+    <button class="btn-search-main" onclick="runSearch()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="18" height="18"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      Voir les offres disponibles
+    </button>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-n">320+</div><div class="stat-l">PME référencées</div></div>
+    <div class="stat"><div class="stat-n">4 800+</div><div class="stat-l">Offres actives</div></div>
+    <div class="stat"><div class="stat-n">12K+</div><div class="stat-l">Utilisateurs</div></div>
+    <div class="stat"><div class="stat-n">2 villes</div><div class="stat-l">Brazzaville & PNR</div></div>
+  </div>
+</section>
+
+<!-- RESULTS -->
+<section id="resultsSection">
+  <div class="results-header">
+    <div>
+      <span class="section-eyebrow">Résultats</span>
+      <h2 class="results-title" id="resultsTitle">Toutes les offres</h2>
+    </div>
+    <div class="results-count" id="resultsCount">0 offres</div>
+  </div>
+  <div class="filters-bar">
+    <button class="fchip active" onclick="filterActive('all',this)">Tout</button>
+    <button class="fchip" onclick="filterActive('premium',this)">⭐ Premium</button>
+    <button class="fchip" onclick="filterActive('Hôtel',this)">🏨 Hôtel</button>
+    <button class="fchip" onclick="filterActive('Restaurant',this)">🍽️ Restaurant</button>
+    <button class="fchip" onclick="filterActive('Loisir',this)">🏊 Loisir</button>
+    <button class="fchip" onclick="filterActive('Boutique',this)">🛍️ Boutique</button>
+    <button class="fchip" onclick="filterActive('Beauté',this)">💇 Beauté</button>
+    <select class="sort-sel" onchange="changeSort(this.value)">
+      <option value="smart">Tri intelligent (Premium + Note)</option>
+      <option value="price_asc">Prix croissant</option>
+      <option value="price_desc">Prix décroissant</option>
+      <option value="rating">Meilleures notes</option>
+    </select>
+  </div>
+  <div class="cards-grid" id="cardsGrid"></div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <span class="section-eyebrow">Mode d'emploi</span>
+  <h2 class="section-h2">Simple comme bonjour.</h2>
+  <div class="how-grid">
+    <div class="steps">
+      <div class="step"><div class="step-num">1</div><div><h3>Entre ton budget</h3><p>Tape le montant exact que tu as — 2 000, 5 000 ou 50 000 FCFA. La plateforme filtre automatiquement les offres accessibles.</p></div></div>
+      <div class="step"><div class="step-num">2</div><div><h3>Choisis ta catégorie</h3><p>Hôtel, restaurant, coiffure, boutique, loisir... sélectionne ce dont tu as envie et affine avec la recherche textuelle.</p></div></div>
+      <div class="step"><div class="step-num">3</div><div><h3>Compare et réserve</h3><p>Les PME Premium apparaissent en premier, triées par note. Consulte les offres et paie via MTN ou Airtel Money.</p></div></div>
+      <div class="step"><div class="step-num">4</div><div><h3>Laisse un avis</h3><p>Partage ton expérience pour aider la communauté. Les meilleures PME remontent automatiquement dans les résultats.</p></div></div>
+    </div>
+    <div class="phone-mockup">
+      <div class="phone-frame">
+        <div class="phone-screen">
+          <div class="ph-notch"></div>
+          <div class="ph-header">
+            <div class="ph-header-label">Mon budget</div>
+            <div class="ph-budget">5 000 FCFA</div>
+          </div>
+          <div class="ph-card"><div class="ph-icon" style="background:rgba(74,140,103,.15)">🏊</div><div class="ph-info"><h4>Kintélé Resort</h4><p>Accès piscine journée</p><span class="ph-ok">✓ DANS BUDGET</span></div><div class="ph-price">5 000F</div></div>
+          <div class="ph-card"><div class="ph-icon" style="background:rgba(194,91,63,.12)">🍽️</div><div class="ph-info"><h4>Chez Maman</h4><p>Plat du jour + boisson</p><span class="ph-ok">✓ DANS BUDGET</span></div><div class="ph-price">3 500F</div></div>
+          <div class="ph-card"><div class="ph-icon" style="background:rgba(201,123,106,.12)">💇</div><div class="ph-info"><h4>Beauty Palace</h4><p>Tresse simple</p><span class="ph-ok">✓ DANS BUDGET</span></div><div class="ph-price">3 000F</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section id="categories">
+  <span class="section-eyebrow" style="background:rgba(212,168,67,.2);color:var(--gold-lt);">Explorer par secteur</span>
+  <h2 class="section-h2" style="color:var(--cream);">Toutes les catégories</h2>
+  <div class="cat-grid">
+    <div class="cat-tile" onclick="quickCat('Hôtel')"><span class="cat-emoji">🏨</span><div class="cat-title">Hôtels</div><div class="cat-nb">48 établissements</div></div>
+    <div class="cat-tile" onclick="quickCat('Restaurant')"><span class="cat-emoji">🍽️</span><div class="cat-title">Restaurants</div><div class="cat-nb">92 établissements</div></div>
+    <div class="cat-tile" onclick="quickCat('Loisir')"><span class="cat-emoji">🏊</span><div class="cat-title">Loisirs</div><div class="cat-nb">35 établissements</div></div>
+    <div class="cat-tile" onclick="quickCat('Boutique')"><span class="cat-emoji">🛍️</span><div class="cat-title">Boutiques</div><div class="cat-nb">67 établissements</div></div>
+    <div class="cat-tile" onclick="quickCat('Beauté')"><span class="cat-emoji">💇</span><div class="cat-title">Beauté</div><div class="cat-nb">54 établissements</div></div>
+    <div class="cat-tile" onclick="quickCat('Santé')"><span class="cat-emoji">🏥</span><div class="cat-title">Santé</div><div class="cat-nb">28 établissements</div></div>
+    <div class="cat-tile" onclick="quickCat('Informatique')"><span class="cat-emoji">💻</span><div class="cat-title">Informatique</div><div class="cat-nb">22 établissements</div></div>
+    <div class="cat-tile" onclick="quickCat('Alimentation')"><span class="cat-emoji">🥘</span><div class="cat-title">Alimentation</div><div class="cat-nb">74 établissements</div></div>
+    <div class="cat-tile" onclick="quickCat('all')"><span class="cat-emoji">🌍</span><div class="cat-title">Tout voir</div><div class="cat-nb">420 établissements</div></div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="temoignages">
+  <span class="section-eyebrow">Ils témoignent</span>
+  <h2 class="section-h2">Ce que dit la communauté</h2>
+  <div class="testi-grid">
+    <div class="testi-card"><div class="testi-quote">"</div><p class="testi-txt">J'avais 5 000 FCFA et je cherchais une piscine pour me détendre le weekend. MonBudget Congo m'a trouvé Kintélé Resort en 30 secondes !</p><div class="testi-author"><div class="testi-av">M</div><div><div class="testi-name">Modeste K.</div><div class="testi-loc">📍 Brazzaville</div></div></div></div>
+    <div class="testi-card"><div class="testi-quote">"</div><p class="testi-txt">J'ai inscrit mon restaurant en formule Premium. Mes réservations ont doublé en un mois. Le paiement mobile intégré c'est un vrai plus.</p><div class="testi-author"><div class="testi-av">G</div><div><div class="testi-name">Grâce M.</div><div class="testi-loc">📍 Pointe-Noire</div></div></div></div>
+    <div class="testi-card"><div class="testi-quote">"</div><p class="testi-txt">Enfin une app qui comprend notre réalité ! On sait combien on a, pas toujours ce qu'on peut se payer. MonBudget Congo résout ça parfaitement.</p><div class="testi-author"><div class="testi-av">A</div><div><div class="testi-name">Alphonse B.</div><div class="testi-loc">📍 Brazzaville</div></div></div></div>
+  </div>
+</section>
+
+<!-- INSCRIPTION -->
+<section id="inscription">
+  <div class="cta-blobs"><div class="cta-blob cta-blob-1"></div><div class="cta-blob cta-blob-2"></div></div>
+  <h2 class="cta-h2">Votre PME mérite<br/><em>d'être trouvée.</em></h2>
+  <p class="cta-p">Inscrivez votre établissement et atteignez des milliers de clients qui cherchent exactement ce que vous proposez.</p>
+  <div class="plans">
+    <div class="plan">
+      <div class="plan-tier">Standard</div>
+      <div class="plan-price">Gratuit</div>
+      <div class="plan-unit">pour commencer</div>
+      <div class="plan-feats">
+        <div class="plan-feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Fiche entreprise de base</div>
+        <div class="plan-feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Jusqu'à 3 offres</div>
+        <div class="plan-feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Paiement MTN / Airtel</div>
+        <div class="plan-feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Commission 10%</div>
+      </div>
+    </div>
+    <div class="plan best">
+      <div class="plan-star">⭐ Le plus populaire</div>
+      <div class="plan-tier">Premium</div>
+      <div class="plan-price">15 000</div>
+      <div class="plan-unit">FCFA / mois</div>
+      <div class="plan-feats">
+        <div class="plan-feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Apparition en priorité (tri intelligent)</div>
+        <div class="plan-feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Offres illimitées</div>
+        <div class="plan-feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Badge ⭐ Premium visible</div>
+        <div class="plan-feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Statistiques de visibilité</div>
+        <div class="plan-feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Commission réduite 7%</div>
+      </div>
+    </div>
+  </div>
+  <button class="btn-cta" onclick="showToast('🎉 Inscription disponible bientôt — on vous contacte !')">🚀 Inscrire ma PME maintenant</button>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-about">
+      <a class="logo" href="#" style="display:inline-flex"><div class="logo-icon">MB</div><span class="logo-text" style="margin-left:10px">Mon<span>Budget</span>Congo</span></a>
+      <p>La première plateforme congolaise qui connecte les consommateurs aux PME locales selon leur budget réel. 🇨🇬</p>
+    </div>
+    <div class="footer-col"><h4>Explorer</h4><a href="#resultsSection">Toutes les offres</a><a href="#categories">Catégories</a><a href="#">Brazzaville</a><a href="#">Pointe-Noire</a></div>
+    <div class="footer-col"><h4>PME</h4><a href="#inscription">Inscrire ma PME</a><a href="#inscription">Formule Premium</a><a href="#">Tableau de bord</a></div>
+    <div class="footer-col"><h4>Légal</h4><a href="#">Conditions d'utilisation</a><a href="#">Confidentialité</a><a href="#">Contact</a></div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2025 MonBudgetCongo — Tous droits réservés 🇨🇬</div>
+    <div class="socials"><a class="soc" href="#">f</a><a class="soc" href="#">in</a><a class="soc" href="#">@</a></div>
+  </div>
+</footer>
+
+<script>
+/* ============================
+   DONNÉES PME — Congo réaliste
+   ============================ */
+let entreprises = [
+  { id:1, nom:"Kintélé Resort", service:"Hôtel & Piscine", categorie:"Hôtel", emoji:"🏨", couleur:"#E8F5E9", abonnement:"premium", rating:4.9, ville:"Brazzaville", quartier:"Kintélé", map:"https://maps.google.com/?q=Kintele+Resort+Brazzaville", commentaires:["Top piscine ! Prix raisonnable 👏","Parfait pour un weekend détente"], offres:[{nom:"Accès piscine (journée)",prix:5000},{nom:"Chambre standard (nuit)",prix:40000},{nom:"Cocktail bord piscine",prix:2500},{nom:"Buffet brunch",prix:15000}] },
+  { id:2, nom:"Maya Beach Club", service:"Piscine & Détente", categorie:"Loisir", emoji:"🏊", couleur:"#E3F2FD", abonnement:"premium", rating:4.7, ville:"Pointe-Noire", quartier:"Océan", map:"https://maps.google.com/?q=Pointe-Noire+Beach", commentaires:["Ambiance super 🎶","Je reviens chaque weekend"], offres:[{nom:"Accès piscine",prix:3000},{nom:"Journée VIP bord mer",prix:8000},{nom:"Location transat",prix:1500}] },
+  { id:3, nom:"Chez Maman Congo", service:"Restaurant traditionnel", categorie:"Restaurant", emoji:"🍽️", couleur:"#FFF3E0", abonnement:"premium", rating:4.8, ville:"Brazzaville", quartier:"Moungali", map:"https://maps.google.com/?q=Brazzaville+Moungali", commentaires:["Le saka-saka meilleur de BZV !","Très propre, service rapide"], offres:[{nom:"Plat du jour + boisson",prix:3500},{nom:"Poulet DG",prix:6000},{nom:"Grillades poisson",prix:5000},{nom:"Saka-saka + fufu",prix:2500}] },
+  { id:4, nom:"Le Potager PNR", service:"Restaurant & Traiteur", categorie:"Restaurant", emoji:"🥗", couleur:"#F1F8E9", abonnement:"standard", rating:4.4, ville:"Pointe-Noire", quartier:"Centre-ville", map:"https://maps.google.com/?q=Pointe-Noire+restaurant", commentaires:["Bon rapport qualité-prix"], offres:[{nom:"Menu express midi",prix:2500},{nom:"Brochette mixte",prix:4500},{nom:"Pizza locale",prix:7000}] },
+  { id:5, nom:"Beauty Palace BZV", service:"Salon de coiffure & beauté", categorie:"Beauté", emoji:"💇", couleur:"#FCE4EC", abonnement:"premium", rating:4.6, ville:"Brazzaville", quartier:"Ouenzé", map:"https://maps.google.com/?q=Brazzaville+Ouenze", commentaires:["Coiffeuses très talentueuses !","Ambiance chaleureuse"], offres:[{nom:"Tresse simple",prix:3000},{nom:"Défrisage",prix:5000},{nom:"Manucure + pédicure",prix:4500},{nom:"Maquillage événement",prix:10000}] },
+  { id:6, nom:"StarTech Congo", service:"Développement Web & Informatique", categorie:"Informatique", emoji:"💻", couleur:"#E8EAF6", abonnement:"premium", rating:4.8, ville:"Brazzaville", quartier:"Centre-ville", map:"https://maps.google.com/?q=Brazzaville+informatique", commentaires:["Service rapide et professionnel","Très compétents"], offres:[{nom:"Réparation PC",prix:15000},{nom:"Site vitrine (forfait)",prix:150000},{nom:"Maintenance mensuelle",prix:30000}] },
+  { id:7, nom:"MediCare Brazza", service:"Consultation médicale", categorie:"Santé", emoji:"🏥", couleur:"#E8F5E9", abonnement:"premium", rating:4.9, ville:"Brazzaville", quartier:"Bacongo", map:"https://maps.google.com/?q=Brazzaville+Bacongo", commentaires:["Médecin très compétent","Consultation rapide"], offres:[{nom:"Consultation générale",prix:10000},{nom:"Consultation spécialisée",prix:25000},{nom:"Bilan de santé complet",prix:50000}] },
+  { id:8, nom:"FastFood Congo", service:"Livraison rapide", categorie:"Alimentation", emoji:"🚀", couleur:"#FFF8E1", abonnement:"standard", rating:4.2, ville:"Brazzaville", quartier:"Poto-Poto", map:"https://maps.google.com/?q=Brazzaville+Poto-Poto", commentaires:["Livraison en 20 min 🔥"], offres:[{nom:"Burger + boisson",prix:3000},{nom:"Poulet frit + frites",prix:4000},{nom:"Pizza medium",prix:6000}] },
+  { id:9, nom:"Boutique Wax & Style", service:"Mode & Tissus africains", categorie:"Boutique", emoji:"🛍️", couleur:"#F3E5F5", abonnement:"premium", rating:4.5, ville:"Brazzaville", quartier:"Marché Total", map:"https://maps.google.com/?q=Brazzaville+Marche+Total", commentaires:["Magnifiques tissus wax !","Les prix sont bons"], offres:[{nom:"Pagne (2 mètres)",prix:5000},{nom:"Tenue complète sur mesure",prix:30000},{nom:"Accessoires coton",prix:2500}] },
+  { id:10, nom:"Chez Papa Grill", service:"Grillades & Brochettes", categorie:"Restaurant", emoji:"🔥", couleur:"#FBE9E7", abonnement:"standard", rating:4.3, ville:"Pointe-Noire", quartier:"Loandjili", map:"https://maps.google.com/?q=Pointe-Noire+Loandjili", commentaires:["Les meilleures brochettes de PNR"], offres:[{nom:"Brochette boeuf x5",prix:3000},{nom:"Grillades cabri",prix:7000},{nom:"Poisson braisé",prix:5000}] },
+  { id:11, nom:"SPA Dolce Vita", service:"Spa & Massage", categorie:"Beauté", emoji:"🧘", couleur:"#E0F7FA", abonnement:"premium", rating:4.7, ville:"Brazzaville", quartier:"Gombe", map:"https://maps.google.com/?q=Brazzaville+Gombe", commentaires:["Massage excellent, je recommande !","Personnel aux petits soins"], offres:[{nom:"Massage relaxant (1h)",prix:15000},{nom:"Soin visage",prix:10000},{nom:"Forfait duo",prix:25000}] },
+  { id:12, nom:"Cyber Académie", service:"Formation & Cybercafé", categorie:"Informatique", emoji:"📡", couleur:"#E8EAF6", abonnement:"standard", rating:4.1, ville:"Brazzaville", quartier:"Talangaï", map:"https://maps.google.com/?q=Brazzaville+Talangai", commentaires:["Bon débit internet","Formations utiles"], offres:[{nom:"1h navigation internet",prix:500},{nom:"Impression A4 (page)",prix:200},{nom:"Formation bureautique (jour)",prix:5000}] }
+];
+
+/* ============================
+   STATE
+   ============================ */
+let activeCat   = 'all';
+let activeFilter= 'all';
+let activeSort  = 'smart';
+let searchBudget= null;
+let searchText  = '';
+
+/* ============================
+   INIT
+   ============================ */
+window.onload = () => applyAndRender();
+
+/* ============================
+   CATEGORY PILLS (HERO)
+   ============================ */
+document.querySelectorAll('#catPills .cat-pill').forEach(btn => {
+  btn.addEventListener('click', function(){
+    document.querySelectorAll('#catPills .cat-pill').forEach(b => b.classList.remove('active'));
+    this.classList.add('active');
+    activeCat = this.dataset.cat;
+  });
+});
+
+/* ============================
+   QUICK AMOUNTS
+   ============================ */
+function setQuick(val, el){
+  document.getElementById('budgetInput').value = val;
+  document.querySelectorAll('.qbtn').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+}
+
+/* ============================
+   MAIN SEARCH
+   ============================ */
+function runSearch(){
+  const bv = document.getElementById('budgetInput').value;
+  searchBudget = bv ? parseInt(bv) : null;
+  searchText   = document.getElementById('textSearch').value.toLowerCase().trim();
+  activeFilter = 'all';
+
+  document.querySelectorAll('.fchip').forEach(c => c.classList.remove('active'));
+  document.querySelector('.fchip').classList.add('active');
+
+  applyAndRender();
+  document.getElementById('resultsSection').scrollIntoView({behavior:'smooth', block:'start'});
+
+  let parts = [];
+  if (searchBudget) parts.push('budget ≤ ' + fmt(searchBudget) + ' FCFA');
+  if (searchText)   parts.push('"' + searchText + '"');
+  if (activeCat !== 'all') parts.push(activeCat);
+  document.getElementById('resultsTitle').textContent = parts.length ? 'Résultats : ' + parts.join(' · ') : 'Toutes les offres';
+}
+
+/* ============================
+   FILTER BAR
+   ============================ */
+function filterActive(val, el){
+  activeFilter = val;
+  document.querySelectorAll('.fchip').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  applyAndRender();
+}
+
+function changeSort(val){
+  activeSort = val;
+  applyAndRender();
+}
+
+/* ============================
+   QUICK CAT (from categories section)
+   ============================ */
+function quickCat(cat){
+  activeCat    = cat;
+  activeFilter = cat === 'all' ? 'all' : cat;
+  searchBudget = null;
+  searchText   = '';
+  document.getElementById('budgetInput').value  = '';
+  document.getElementById('textSearch').value   = '';
+  document.querySelectorAll('#catPills .cat-pill').forEach(b => {
+    b.classList.toggle('active', b.dataset.cat === cat);
+  });
+  document.querySelectorAll('.fchip').forEach(c => c.classList.remove('active'));
+  document.querySelector('.fchip').classList.add('active');
+  applyAndRender();
+  document.getElementById('resultsSection').scrollIntoView({behavior:'smooth'});
+  document.getElementById('resultsTitle').textContent = cat === 'all' ? 'Toutes les offres' : 'Catégorie : ' + cat;
+}
+
+/* ============================
+   CORE LOGIC (fidèle au prototype)
+   ============================ */
+function applyAndRender(){
+  let list = [...entreprises];
+
+  // 1) BUDGET FILTER — seules les PME avec ≥1 offre dans le budget
+  if (searchBudget && searchBudget > 0){
+    list = list.filter(e => e.offres.some(o => o.prix <= searchBudget));
+  }
+
+  // 2) RECHERCHE INTELLIGENTE (nom, service, catégorie) — logique prototype
+  if (searchText){
+    list = list.filter(e =>
+      e.nom.toLowerCase().includes(searchText)      ||
+      e.service.toLowerCase().includes(searchText)  ||
+      e.categorie.toLowerCase().includes(searchText)
+    );
+  }
+
+  // 3) FILTRE CATÉGORIE
+  if (activeFilter === 'premium'){
+    list = list.filter(e => e.abonnement === 'premium');
+  } else if (activeFilter !== 'all'){
+    list = list.filter(e => e.categorie === activeFilter);
+  } else if (activeCat !== 'all'){
+    list = list.filter(e => e.categorie === activeCat);
+  }
+
+  // 4) TRI INTELLIGENT — Premium first, puis par note (logique prototype)
+  list = sortLogic(list);
+
+  document.getElementById('resultsCount').textContent = list.length + ' offre' + (list.length > 1 ? 's' : '');
+  renderCards(list);
+}
+
+// TRI — exactement la logique du prototype (premium first + rating)
+function sortLogic(list){
+  return [...list].sort((a,b) => {
+    if (activeSort === 'smart'){
+      if (a.abonnement === 'premium' && b.abonnement !== 'premium') return -1;
+      if (b.abonnement === 'premium' && a.abonnement !== 'premium') return  1;
+      return b.rating - a.rating;
+    }
+    if (activeSort === 'price_asc')  return minP(a) - minP(b);
+    if (activeSort === 'price_desc') return minP(b) - minP(a);
+    if (activeSort === 'rating')     return b.rating - a.rating;
+    return 0;
+  });
+}
+
+function minP(e){ return Math.min(...e.offres.map(o => o.prix)); }
+
+/* ============================
+   RENDER CARDS
+   ============================ */
+function renderCards(list){
+  const grid = document.getElementById('cardsGrid');
+  grid.innerHTML = '';
+
+  if (list.length === 0){
+    grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1">
+      <span class="empty-emoji">🔍</span>
+      <h3>Aucune offre trouvée</h3>
+      <p>Essayez un budget plus élevé, une autre catégorie ou une recherche différente.</p>
+    </div>`;
+    return;
+  }
+
+  list.forEach((e, idx) => {
+    const card = document.createElement('div');
+    card.className = 'pme-card' + (e.abonnement === 'premium' ? ' premium-card' : '');
+    card.style.animation = `fadeUp .5s ease ${idx * 0.07}s both`;
+
+    const offersHTML = e.offres.map(o => {
+      const match = searchBudget && o.prix <= searchBudget;
+      return `<div class="offer-row ${match ? 'budget-match' : ''}">
+        <span class="offer-name">${o.nom}</span>
+        <div style="display:flex;align-items:center;gap:4px">
+          <span class="offer-price">${fmt(o.prix)} FCFA</span>
+          ${match ? '<span class="offer-match-icon">✓ Budget</span>' : ''}
+        </div>
+      </div>`;
+    }).join('');
+
+    const commentsHTML = e.commentaires.map(c => `
+      <div class="comment-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        ${c}
+      </div>`).join('');
+
+    const catBg = catColor(e.categorie);
+
+    card.innerHTML = `
+      <div class="card-top">
+        <div class="card-icon-wrap" style="background:${e.couleur}">${e.emoji}</div>
+        <div class="card-badges">
+          ${e.abonnement === 'premium' ? '<span class="badge badge-premium">⭐ Premium</span>' : ''}
+          <span class="badge badge-cat" style="background:${catBg}">${e.categorie}</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="card-name">${e.nom}</div>
+        <div class="card-service">${e.service}</div>
+        <div class="card-meta-row">
+          <div class="rating-pill">
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <span>${e.rating}</span>
+          </div>
+          <div class="location-txt">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            ${e.quartier}, ${e.ville}
+          </div>
+        </div>
+
+        <div class="card-offers">${offersHTML}</div>
+
+        <a class="map-link" href="${e.map}" target="_blank">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Voir sur Google Maps
+        </a>
+
+        <div class="pay-btns">
+          <button class="btn-pay btn-mtn" onclick="openPayModal(${e.id})">📲 MTN Money</button>
+          <button class="btn-pay btn-airtel" onclick="openPayModal(${e.id}, 'Airtel')">📲 Airtel Money</button>
+        </div>
+
+        <div class="comments-section">
+          <div class="comments-list" id="clist-${e.id}">${commentsHTML}</div>
+          <div class="comment-input-row">
+            <input type="text" class="comment-input" id="cinput-${e.id}" placeholder="Laisser un avis..."/>
+            <button class="btn-comment" onclick="addComment(${e.id})">Envoyer</button>
+          </div>
+        </div>
+      </div>`;
+
+    grid.appendChild(card);
+  });
+}
+
+/* ============================
+   PAYMENT MODAL — commission 10% (logique prototype)
+   ============================ */
+function openPayModal(id, preMethod){
+  const e = entreprises.find(x => x.id === id);
+  if (!e) return;
+
+  // Prix par défaut = offre la plus chère dans le budget, sinon la moins chère
+  let price = minP(e);
+  if (searchBudget){
+    const matching = e.offres.filter(o => o.prix <= searchBudget);
+    if (matching.length) price = Math.max(...matching.map(o => o.prix));
+  }
+  const commission = Math.round(price * 0.10);
+
+  document.getElementById('modalEntName').textContent     = e.nom + (e.abonnement === 'premium' ? ' ⭐' : '');
+  document.getElementById('modalService').textContent     = e.service + ' — ' + e.ville;
+  document.getElementById('modalAmount').textContent      = fmt(price) + ' FCFA';
+  document.getElementById('modalCommission').textContent  = 'Commission plateforme (10%) : ' + fmt(commission) + ' FCFA';
+  document.getElementById('modalMTN').onclick    = () => pay(price, 'MTN', e.nom);
+  document.getElementById('modalAirtel').onclick = () => pay(price, 'Airtel', e.nom);
+
+  document.getElementById('payModal').classList.add('open');
+}
+
+function closeModal(){
+  document.getElementById('payModal').classList.remove('open');
+}
+
+/* PAIEMENT — logique prototype conservée + commission 10% */
+function pay(prix, method, nomEnt){
+  const commission = Math.round(prix * 0.10);
+  closeModal();
+  showToast(`✅ Paiement ${method} simulé : ${fmt(prix)} FCFA (commission: ${fmt(commission)} FCFA)`);
+}
+
+/* ============================
+   AJOUTER COMMENTAIRE — logique prototype conservée
+   ============================ */
+function addComment(id){
+  const input = document.getElementById('cinput-' + id);
+  if (!input || !input.value.trim()) return;
+  const e = entreprises.find(x => x.id === id);
+  if (!e) return;
+
+  e.commentaires.push(input.value.trim());
+  input.value = '';
+
+  const clist = document.getElementById('clist-' + id);
+  if (clist){
+    clist.innerHTML = e.commentaires.map(c => `
+      <div class="comment-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        ${c}
+      </div>`).join('');
+    clist.scrollTop = clist.scrollHeight;
+  }
+  showToast('💬 Commentaire ajouté !');
+}
+
+/* ============================
+   HELPERS
+   ============================ */
+function fmt(n){ return n.toLocaleString('fr-FR'); }
+
+function catColor(cat){
+  return ({
+    'Hôtel':'#1A3828','Restaurant':'#C25B3F','Loisir':'#3A7BD5',
+    'Boutique':'#7B3F9E','Beauté':'#C97B6A','Santé':'#2E7D32',
+    'Informatique':'#1565C0','Alimentation':'#E65100'
+  })[cat] || '#555';
+}
+
+function showToast(msg){
+  const t = document.getElementById('toast');
+  document.getElementById('toastMsg').textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 4000);
+}
+
+/* CLOSE MODAL on overlay click */
+document.getElementById('payModal').addEventListener('click', function(e){
+  if (e.target === this) closeModal();
+});
+
+/* ENTER key on inputs */
+['budgetInput','textSearch'].forEach(id => {
+  document.getElementById(id).addEventListener('keydown', e => {
+    if (e.key === 'Enter') runSearch();
+  });
+});
+</script>
+</body>
+</html>
